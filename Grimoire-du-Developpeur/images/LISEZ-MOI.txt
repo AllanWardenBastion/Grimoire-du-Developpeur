@@ -1,0 +1,2 @@
+Mets ta photo de profil ici, sous le nom : profil.jpg (ou profil.png / profil.webp).
+Elle apparaitra dans le cadre dore de la page Le Personnage.

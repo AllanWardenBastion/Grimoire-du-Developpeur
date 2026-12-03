@@ -1,0 +1,1438 @@
+/* =========================
+   COULEURS ET COINS EN MÉTAL
+========================= */
+
+:root {
+  --or: #c9a227;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .18  0 0 0 0 .06  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --cuir: #4a2b16;
+  --cuir-sombre: #2b1b0e;
+
+  /* 4 coins en métal doré : chaque coin = 2 petites barres en L */
+  --coins:
+    linear-gradient(var(--or), var(--or)) left 5px top 5px / 44px 6px no-repeat,
+    linear-gradient(var(--or), var(--or)) left 5px top 5px / 6px 44px no-repeat,
+    linear-gradient(var(--or), var(--or)) right 5px top 5px / 44px 6px no-repeat,
+    linear-gradient(var(--or), var(--or)) right 5px top 5px / 6px 44px no-repeat,
+    linear-gradient(var(--or), var(--or)) left 5px bottom 5px / 44px 6px no-repeat,
+    linear-gradient(var(--or), var(--or)) left 5px bottom 5px / 6px 44px no-repeat,
+    linear-gradient(var(--or), var(--or)) right 5px bottom 5px / 44px 6px no-repeat,
+    linear-gradient(var(--or), var(--or)) right 5px bottom 5px / 6px 44px no-repeat;
+}
+
+/* =========================
+   BASE
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #17120e;
+  color: #2b1b0e;
+
+  font-family: Georgia, serif;
+}
+
+/* =========================
+   GRIMOIRE
+========================= */
+
+.grimoire {
+  width: 900px;
+  height: auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  /* Le cuir qui entoure les pages */
+  padding: 20px;
+
+  background: var(--coins), radial-gradient(circle at 30% 20%, var(--cuir-clair), var(--cuir));
+
+  border: 12px solid var(--cuir-sombre);
+  border-radius: 26px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+
+  position: relative;
+
+  /* Coupe tout ce qui dépasse du livre (couvertures en 3D) */
+  overflow: clip;
+
+  /* Au-dessus du décor de la taverne */
+  z-index: 1;
+
+  /* Au début le livre est caché : il se pose sur la table quand on entre */
+  opacity: 0;
+  transform: translateY(70px) rotate(-2deg) scale(0.94);
+  transition:
+    opacity 1.2s ease 0.5s,
+    transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
+}
+
+body.taverne-ouverte .grimoire {
+  opacity: 1;
+  transform: none;
+}
+
+/* La reliure au milieu du livre */
+.grimoire::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  width: 6px;
+
+  background: var(--cuir-sombre);
+
+  transform: translateX(-50%);
+
+  z-index: 10;
+}
+
+/* Le ruban rouge qui sort de la reliure */
+.grimoire::after {
+  content: "";
+
+  position: absolute;
+
+  top: 646px;
+  left: 50%;
+
+  width: 18px;
+  height: 58px;
+
+  background: #8a2a2a;
+
+  /* Découpe en "V" au bout du ruban */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+
+  transform: translateX(-50%);
+
+  z-index: 11;
+}
+
+/* =========================
+   PAGES
+========================= */
+
+.page {
+  background: var(--grain), #d8bd88;
+
+  padding: 40px;
+
+  border: 3px solid #8b6a3e;
+
+  height: 650px;
+
+  /* Plus de défilement : chaque page tient entièrement */
+  overflow: hidden;
+
+  box-shadow: inset 0 0 25px rgba(80, 45, 15, 0.25);
+}
+
+/* Page de gauche : le haut et le bas se creusent vers la reliure.
+   Les 2 ombres sans flou dessinent la tranche des feuilles empilées. */
+.page-gauche {
+  border-radius: 14px calc(100% - 14px) calc(100% - 14px) 14px / 14px 26px 26px
+    14px;
+
+  background:
+    linear-gradient(to left, rgba(70, 40, 15, 0.4), transparent 16%), var(--grain), #d8bd88;
+
+  box-shadow:
+    inset 0 0 25px rgba(80, 45, 15, 0.25),
+    -4px 4px 0 #c4a66a,
+    -8px 8px 0 #b08f58;
+}
+
+/* Page de droite : la même chose, dans l'autre sens */
+.page-droite {
+  border-radius: calc(100% - 14px) 14px 14px calc(100% - 14px) / 26px 14px 14px
+    26px;
+
+  background:
+    linear-gradient(to right, rgba(70, 40, 15, 0.4), transparent 16%), var(--grain), #d8bd88;
+
+  box-shadow:
+    inset 0 0 25px rgba(80, 45, 15, 0.25),
+    4px 4px 0 #c4a66a,
+    8px 8px 0 #b08f58;
+}
+
+/* =========================
+   TITRES
+========================= */
+
+h2 {
+  font-size: 32px;
+
+  border-bottom: 2px solid var(--cuir-clair);
+
+  padding-bottom: 10px;
+}
+
+h3 {
+  color: #5a351b;
+}
+
+/* Titres des pages */
+.page h2 {
+  position: relative;
+  text-align: center;
+  color: #4a2b16;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+/* Petite décoration sous les titres */
+.page h2::after {
+  content: "✦";
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+/* =========================
+   TEXTE
+========================= */
+
+p {
+  line-height: 1.6;
+}
+
+/* =========================
+   CARTES RPG
+   (compétences, projets, chroniques)
+========================= */
+
+.competences article,
+.projets .projet,
+.chroniques article {
+  position: relative;
+  background: rgba(255, 245, 210, 0.5);
+  border: 2px solid #8b6a3e;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 22px;
+
+  box-shadow:
+    0 4px 8px rgba(60, 35, 15, 0.18),
+    inset 0 0 12px rgba(120, 80, 30, 0.08);
+}
+
+/* Titres des cartes */
+.competences article h3,
+.projets .projet h3,
+.chroniques article h3 {
+  margin-top: 0;
+  color: #4a2b16;
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+button {
+  padding: 12px 22px;
+
+  border: 2px solid #3a2414;
+  border-radius: 6px;
+
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.08)), var(--cuir-clair);
+  color: #f3dfb0;
+
+  font-family: Georgia, serif;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 3px 0 #3a2414,
+    0 5px 8px rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Quand la souris passe sur le bouton */
+button:hover {
+  background: #8a5a32;
+  transform: translateY(-2px);
+}
+
+/* Quand le bouton est pressé */
+button:active {
+  transform: translateY(2px);
+
+  box-shadow:
+    0 1px 0 #3a2414,
+    0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   INVENTAIRE
+========================= */
+
+.inventaire ul {
+  padding: 0;
+
+  list-style: none;
+}
+
+.inventaire li {
+  position: relative;
+  padding: 18px;
+  margin: 18px 0;
+
+  background: rgba(255, 245, 210, 0.45);
+  border: 2px solid #8b6a3e;
+  border-radius: 8px;
+
+  box-shadow: 0 3px 8px rgba(60, 35, 15, 0.15);
+}
+
+/* Texte principal des objets */
+.inventaire li strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 19px;
+  color: #4a2b16;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+  text-align: center;
+}
+
+.contact h3 {
+  margin-top: 35px;
+}
+
+/* =========================
+   COUVERTURE ET VERSO
+   (même cuir, mêmes coins en métal)
+========================= */
+
+.couverture,
+.verso-couverture {
+  position: absolute;
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  border: 4px solid var(--cuir-sombre);
+
+  box-shadow: inset 0 0 40px rgba(50, 25, 10, 0.5);
+
+  transition:
+    transform 1s ease,
+    opacity 0.8s ease;
+}
+
+/* Couverture : le dos du livre (reliure) est à gauche */
+.couverture {
+  border-radius: 14px;
+
+  background:
+    var(--coins),
+    linear-gradient(var(--or), var(--or)) left 0 top 22% / 38px 4px no-repeat,
+    linear-gradient(var(--or), var(--or)) left 0 top 50% / 38px 4px no-repeat,
+    linear-gradient(var(--or), var(--or)) left 0 top 78% / 38px 4px no-repeat,
+    linear-gradient(90deg, var(--cuir-sombre) 38px, transparent 38px),
+    radial-gradient(circle at 50% 40%, var(--cuir-clair), var(--cuir));
+}
+
+/* Contenu de la couverture */
+.couverture-contenu {
+  position: relative;
+
+  text-align: center;
+
+  padding: 40px;
+
+  border: 3px double var(--or);
+
+  background: rgba(185, 154, 99, 0.7);
+
+  box-shadow: inset 0 0 25px rgba(60, 30, 10, 0.25);
+}
+
+/* La gemme magique au-dessus du titre */
+.couverture-contenu::before {
+  content: "";
+
+  position: absolute;
+
+  top: -22px;
+  left: 50%;
+
+  width: 30px;
+  height: 30px;
+
+  background: radial-gradient(circle at 35% 35%, #9fe6ff, #2a8bb8 60%, #14506e);
+
+  border: 3px solid var(--or);
+
+  transform: translateX(-50%) rotate(45deg);
+
+  box-shadow: 0 0 14px 4px rgba(90, 200, 255, 0.55);
+}
+
+/* Titre */
+.couverture h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+
+  text-shadow: 0 0 14px rgba(201, 162, 39, 0.55);
+}
+
+/* Nom */
+.couverture h2 {
+  font-size: 30px;
+}
+
+/* Sous-titre */
+.couverture p {
+  font-size: 20px;
+}
+
+/* Animation d'ouverture */
+.couverture.grimoire-ouvert {
+  transform: perspective(1200px) rotateY(-110deg);
+
+  transform-origin: left center;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* Verso : le dos du livre (reliure) est à droite */
+.verso-couverture {
+  border-radius: 14px;
+
+  background:
+    var(--coins),
+    linear-gradient(var(--or), var(--or)) right 0 top 22% / 38px 4px no-repeat,
+    linear-gradient(var(--or), var(--or)) right 0 top 50% / 38px 4px no-repeat,
+    linear-gradient(var(--or), var(--or)) right 0 top 78% / 38px 4px no-repeat,
+    linear-gradient(270deg, var(--cuir-sombre) 38px, transparent 38px),
+    radial-gradient(circle at 50% 40%, var(--cuir-clair), var(--cuir));
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform: perspective(1200px) rotateY(110deg);
+
+  transform-origin: right center;
+}
+
+/* Contenu du verso */
+.verso-contenu {
+  text-align: center;
+
+  max-width: 550px;
+
+  padding: 40px;
+
+  border: 3px double var(--or);
+
+  background: rgba(185, 154, 99, 0.7);
+
+  box-shadow: inset 0 0 25px rgba(60, 30, 10, 0.25);
+}
+
+/* Verso visible */
+.verso-couverture.verso-visible {
+  opacity: 1;
+
+  pointer-events: auto;
+
+  transform: perspective(1200px) rotateY(0deg);
+}
+
+#retourGrimoire {
+  margin-top: 25px;
+}
+
+/* =========================
+   NAVIGATION DU GRIMOIRE
+========================= */
+
+.navigation {
+  grid-column: 1 / 3;
+
+  /* Cachée au début, jusqu'à l'ouverture du grimoire */
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 22px 10px 0;
+}
+
+.navigation.navigation-visible {
+  display: flex;
+}
+
+/* =========================
+   LA TAVERNE
+   (la table en bois derrière le livre)
+========================= */
+
+.taverne {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+
+  /* De haut en bas : joints, veines du bois, planches */
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 150px),
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(0, 0, 0, 0.06) 4px 5px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(
+      90deg,
+      #5c3b22 0 150px,
+      #51331d 150px 300px,
+      #5a3921 300px 450px,
+      #4d311b 450px 600px
+    );
+}
+
+/* Les bords de la pièce restent dans l'ombre */
+.taverne::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* La lumière des chandelles sur la table */
+.lumiere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 175, 90, 0.32) 0%,
+    rgba(255, 140, 50, 0.12) 40%,
+    transparent 70%
+  );
+  animation: respire 6s ease-in-out infinite;
+}
+
+@keyframes respire {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Les objets posés sur la table (vus de dessus) */
+.chandelle {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border: 7px solid #8a6a2a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f6ead0, #d4bd86 60%, #9a8248);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.65);
+}
+
+.chandelle-gauche {
+  top: 16%;
+  left: calc(50% - 620px);
+}
+
+.chandelle-droite {
+  top: 70%;
+  left: calc(50% + 556px);
+}
+
+/* La flamme qui vacille */
+.flamme {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c8 0%, #ffd060 40%, rgba(255, 140, 0, 0) 70%);
+  box-shadow:
+    0 0 40px 20px rgba(255, 170, 60, 0.45),
+    0 0 120px 60px rgba(255, 140, 40, 0.25);
+  transform: translate(-50%, -50%);
+  animation: vacille 2.4s ease-in-out infinite;
+}
+
+@keyframes vacille {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  30% {
+    opacity: 0.85;
+    transform: translate(-50%, -52%) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-48%, -50%) scale(1.06);
+  }
+}
+
+.chope {
+  position: absolute;
+  z-index: 2;
+  top: 30%;
+  left: calc(50% + 520px);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff3c4 0 14%, #e0a43a 15% 62%, #5a3a1e 63% 100%);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* L'anse de la chope */
+.chope::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  width: 30px;
+  height: 40px;
+  border: 8px solid #5a3a1e;
+  border-left: none;
+  border-radius: 0 20px 20px 0;
+  transform: translateY(-50%);
+}
+
+.pieces {
+  position: absolute;
+  z-index: 2;
+  top: 40%;
+  left: calc(50% - 600px);
+  width: 80px;
+  height: 60px;
+}
+
+.pieces span {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1a8, #d4a017 60%, #8a6a0a);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6);
+}
+
+.pieces span:nth-child(1) {
+  top: 4px;
+  left: 6px;
+}
+
+.pieces span:nth-child(2) {
+  top: 22px;
+  left: 34px;
+}
+
+.pieces span:nth-child(3) {
+  top: 30px;
+  left: 4px;
+}
+
+/* La fiole magique (comme la gemme de la couverture) */
+.fiole {
+  position: absolute;
+  z-index: 2;
+  top: 62%;
+  left: calc(50% - 560px);
+  width: 44px;
+  height: 44px;
+  border: 4px solid #8a6a2a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bff6ff, #2a8bb8 60%, #14506e);
+  box-shadow: 0 0 20px 6px rgba(90, 200, 255, 0.5);
+}
+
+/* Sur les écrans trop étroits, il n'y a pas la place pour les objets */
+@media (max-width: 1299px) {
+  .chandelle,
+  .chope,
+  .pieces,
+  .fiole {
+    display: none;
+  }
+}
+
+/* =========================
+   ÉCRAN D'ENTRÉE
+========================= */
+
+.entree {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Le feu en bas, deux lanternes en haut, des poutres sombres */
+  background:
+    radial-gradient(ellipse at 50% 105%, rgba(255, 120, 30, 0.55), transparent 55%),
+    radial-gradient(circle at 18% 14%, rgba(255, 180, 80, 0.28), transparent 22%),
+    radial-gradient(circle at 82% 14%, rgba(255, 180, 80, 0.28), transparent 22%),
+    linear-gradient(90deg, #120a05 0 6%, transparent 6% 94%, #120a05 94%),
+    repeating-linear-gradient(90deg, #2a1a0e 0 90px, #1f1308 90px 94px),
+    #1b110a;
+
+  transition:
+    opacity 1.2s ease,
+    visibility 1.2s;
+}
+
+/* Quand on est entré, l'écran d'entrée s'efface */
+body.taverne-ouverte .entree {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entree-contenu {
+  max-width: 540px;
+  margin: 20px;
+  padding: 40px;
+
+  text-align: center;
+
+  border: 3px double var(--or);
+  border-radius: 6px;
+
+  background: rgba(185, 154, 99, 0.85);
+
+  box-shadow:
+    inset 0 0 25px rgba(60, 30, 10, 0.25),
+    0 0 60px rgba(255, 140, 40, 0.35);
+}
+
+.entree-contenu h2 {
+  font-size: 34px;
+  text-shadow: 0 0 14px rgba(201, 162, 39, 0.55);
+}
+
+.entree-contenu button {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+/* =========================
+   BOUTON MUSIQUE
+========================= */
+
+.bouton-musique {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+
+  padding: 10px 16px;
+  font-size: 14px;
+
+  /* Caché jusqu'à l'entrée dans la taverne */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1s ease 1.5s,
+    visibility 1s ease 1.5s,
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+body.taverne-ouverte .bouton-musique {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Un liseré doré quand la musique joue */
+.bouton-musique[aria-pressed="true"] {
+  border-color: var(--or);
+}
+
+
+/* =========================
+   PAGES SANS DÉFILEMENT (contenu plus compact)
+========================= */
+
+.page { font-size: 14.5px; padding: 30px 36px; }
+.page p { line-height: 1.45; margin: 0 0 8px; }
+.page h2 { font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; }
+.page h3 { margin: 10px 0 4px; font-size: 17px; }
+.page article, .page .projet { padding: 14px; margin-bottom: 14px; }
+.page article h3 { margin-top: 0; }
+.page button { padding: 8px 16px; font-size: 14px; }
+.contact h3 { margin-top: 24px; }
+
+/* L'inventaire devient une grille de cases, comme dans un RPG */
+.inventaire ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.inventaire li { margin: 0; padding: 12px; }
+.inventaire li strong { font-size: 17px; margin-bottom: 4px; }
+
+/* Quête verrouillée */
+.a-venir article { margin-top: 70px; padding: 30px 20px; text-align: center; border-style: dashed; opacity: 0.8; }
+.a-venir article h3 { font-size: 22px; }
+
+/* =========================
+   LA FEUILLE QUI SE TOURNE (3D)
+========================= */
+
+.feuille {
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+/* Page suivante : la feuille pivote autour de la reliure, vers la gauche */
+.feuille.suivante { transform-origin: left center; transform: perspective(2200px) rotateY(0deg); }
+.feuille.suivante.tourne { transform: perspective(2200px) rotateY(-180deg); }
+
+/* Page précédente : la feuille pivote vers la droite */
+.feuille.precedente { transform-origin: right center; transform: perspective(2200px) rotateY(0deg); }
+.feuille.precedente.tourne { transform: perspective(2200px) rotateY(180deg); }
+
+/* Chaque feuille a deux faces : on ne voit jamais celle qui nous tourne le dos */
+.feuille .page { position: absolute; inset: 0; height: 100%; backface-visibility: hidden; }
+.feuille .face-arriere { transform: rotateY(180deg); }
+
+/* Une ombre qui passe sur le papier pendant qu'il se plie */
+.feuille .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(40, 20, 5, 0.5), transparent 75%);
+  animation: ombre-feuille 0.9s ease-in-out;
+}
+.feuille.precedente .page::after { background: linear-gradient(270deg, rgba(40, 20, 5, 0.5), transparent 75%); }
+
+@keyframes ombre-feuille {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+
+/* =========================
+   LIVRE OUVERT RÉALISTE
+========================= */
+
+:root { --cuir: #4a1520; --cuir-sombre: #2a0a11; --cuir-clair: #7c2b3a; --papier: #f1e6c8; }
+
+/* La couverture dépasse un peu des pages, comme sur un vrai livre */
+.grimoire {
+  width: 940px;
+  padding: 14px 18px;
+  column-gap: 0;
+  border: 3px solid var(--cuir-sombre);
+  border-radius: 8px 14px 14px 8px;
+}
+
+/* Le creux au milieu : les pages plongent dans la reliure */
+.grimoire::before {
+  top: 14px;
+  bottom: 14px;
+  width: 110px;
+  background: linear-gradient(90deg, transparent, rgba(40, 20, 5, 0.5) 50%, transparent);
+  pointer-events: none;
+}
+.grimoire::after { top: 654px; }
+
+.page {
+  position: relative;
+  height: 660px;
+  padding: 34px 40px 62px;
+  border: 0;
+  background: var(--grain), var(--papier);
+}
+
+/* La tranche : des feuilles empilées sur les côtés */
+.page-gauche {
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(to left, rgba(70, 40, 15, 0.3), transparent 14%), var(--grain), var(--papier);
+  box-shadow: -2px 2px 0 #ddd0a8, -4px 4px 0 #d0c196, -6px 6px 0 #c4b384, -8px 8px 0 #b8a572, -10px 10px 0 #ab9760;
+}
+.page-droite {
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(to right, rgba(70, 40, 15, 0.3), transparent 14%), var(--grain), var(--papier);
+  box-shadow: 2px 2px 0 #ddd0a8, 4px 4px 0 #d0c196, 6px 6px 0 #c4b384, 8px 8px 0 #b8a572, 10px 10px 0 #ab9760;
+}
+
+/* Numéro de page */
+.page::before {
+  content: "— " attr(data-num) " —";
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #7a5a30;
+}
+
+/* Navigation : discrète, dans le coin des pages */
+.navigation {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 30px;
+  padding: 0 38px;
+  z-index: 12;
+  pointer-events: none;
+}
+.navigation button {
+  pointer-events: auto;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--cuir);
+  font-size: 14px;
+}
+.navigation button:hover { background: none; transform: none; text-decoration: underline; }
+
+.verrouillee { text-align: center; border-style: dashed; opacity: 0.8; }
+
+.chroniques { font-size: 14px; }
+.chroniques article { padding: 12px; margin-bottom: 10px; }
+.chroniques > p { margin-bottom: 12px; }
+.chroniques article { padding: 10px 12px; margin-bottom: 8px; }
+.chroniques h2 { margin-bottom: 12px; }
+
+
+/* =========================
+   LE GUIDE (boîte de dialogue RPG)
+========================= */
+
+/* On laisse de la place en bas de l'écran pour la boîte de dialogue */
+body { padding-bottom: 120px; }
+
+.guide {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 900;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: min(940px, calc(100vw - 150px));
+  min-height: 96px;
+  padding: 12px 18px;
+  transform: translateX(-50%);
+  border: 3px double var(--or);
+  border-radius: 8px;
+  background: rgba(24, 14, 9, 0.93);
+  color: #f3dfb0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+
+  /* Caché jusqu'à l'entrée dans la taverne */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease 2s, visibility 1s ease 2s;
+}
+
+body.taverne-ouverte .guide { opacity: 1; visibility: visible; }
+
+.guide-portrait {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  border: 3px solid var(--or);
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 35%, #3b2a4f, #140c1c);
+  animation: flotte 3s ease-in-out infinite;
+}
+
+@keyframes flotte {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.guide-bulle strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--or);
+  letter-spacing: 1px;
+}
+
+.guide-bulle p { margin: 0; min-height: 3em; font-size: 16px; line-height: 1.45; }
+
+/* Petite flèche qui clignote, comme dans les jeux */
+.guide::after {
+  content: "▼";
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--or);
+  animation: clignote 1s steps(2) infinite;
+}
+
+@keyframes clignote { 50% { opacity: 0; } }
+
+
+/* =========================
+   TAILLE : le livre rétrécit pour tenir dans l'écran
+========================= */
+
+html, body { height: 100vh; overflow: hidden; }
+.grimoire { scale: var(--echelle, 1); }
+
+/* =========================
+   STYLE SORCIER
+========================= */
+
+/* Cuir noir-violet, reflets magiques autour du livre */
+:root { --cuir: #1e1030; --cuir-sombre: #0d0617; --cuir-clair: #44256f; }
+
+.grimoire {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 70px rgba(130, 80, 255, 0.35);
+}
+
+/* Les plaques (couverture, entrée, verso) : sombres, texte clair */
+.couverture-contenu, .verso-contenu, .entree-contenu {
+  background: rgba(16, 8, 30, 0.82);
+  color: #e6d9bd;
+}
+.couverture h1, .entree-contenu h2, .verso-contenu h2 {
+  color: #f0d78c;
+  border-color: var(--or);
+  text-shadow: 0 0 16px rgba(160, 110, 255, 0.9), 0 0 4px rgba(201, 162, 39, 0.8);
+}
+.couverture h2, .verso-contenu h3 { color: #d9c4ff; border: 0; }
+
+/* Cercle magique qui tourne derrière le titre */
+.couverture::before, .couverture::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.couverture::before {
+  width: 470px;
+  height: 470px;
+  margin: -235px 0 0 -235px;
+  border: 2px dashed rgba(201, 162, 39, 0.6);
+  box-shadow: 0 0 40px rgba(130, 80, 255, 0.5), inset 0 0 40px rgba(130, 80, 255, 0.35);
+  animation: tourne-cercle 50s linear infinite;
+}
+.couverture::after {
+  width: 400px;
+  height: 400px;
+  margin: -200px 0 0 -200px;
+  border: 3px dotted rgba(140, 220, 255, 0.55);
+  animation: tourne-cercle 35s linear infinite reverse;
+}
+.couverture-contenu { z-index: 1; }
+
+@keyframes tourne-cercle { to { transform: rotate(360deg); } }
+
+/* Ligne de runes */
+.runes {
+  margin: 0 0 14px;
+  letter-spacing: 8px;
+  font-size: 20px;
+  color: #8fd8ff;
+  text-shadow: 0 0 10px rgba(110, 200, 255, 0.9);
+  animation: lueur 3s ease-in-out infinite;
+}
+
+@keyframes lueur { 50% { opacity: 0.55; } }
+
+/* Encre violette et runes sur les pages */
+.page h2 { color: #2b1646; }
+.page h2::after { content: "ᛟ ✦ ᛟ"; letter-spacing: 6px; color: #6a3fb0; }
+.page article h3, .page .projet h3 { color: #3a1f66; }
+
+/* Étincelles magiques qui montent derrière le livre */
+.etincelle {
+  position: absolute;
+  bottom: -10px;
+  z-index: 1;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffe6a0;
+  box-shadow: 0 0 8px 2px rgba(170, 120, 255, 0.85);
+  opacity: 0;
+  animation: monte linear infinite;
+}
+
+@keyframes monte {
+  10% { opacity: 1; }
+  100% { transform: translate(40px, -105vh); opacity: 0; }
+}
+
+
+/* =========================
+   ARRIÈRE-PLAN : LE CHAOS
+========================= */
+
+/* Un tourbillon d'énergie sombre qui tourne derrière tout */
+.taverne::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(130, 20, 220, 0.45) 12%,
+    transparent 25%,
+    rgba(220, 20, 50, 0.4) 40%,
+    transparent 55%,
+    rgba(20, 200, 140, 0.3) 70%,
+    transparent 82%,
+    rgba(90, 60, 255, 0.4) 92%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  filter: blur(30px);
+  animation: tourne-cercle 45s linear infinite;
+}
+
+/* Brume épaisse qui dérive */
+.brume {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(120, 60, 200, 0.35), transparent 45%),
+    radial-gradient(ellipse at 80% 30%, rgba(190, 30, 60, 0.3), transparent 45%),
+    radial-gradient(ellipse at 55% 55%, rgba(30, 160, 120, 0.2), transparent 40%);
+  filter: blur(20px);
+  animation: derive-brume 18s ease-in-out infinite alternate;
+}
+
+@keyframes derive-brume {
+  from { transform: translate(-4%, 3%) scale(1); }
+  to { transform: translate(5%, -4%) scale(1.15); }
+}
+
+/* Éclairs violets qui claquent de temps en temps */
+.eclair {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 70% 10%, rgba(220, 190, 255, 0.85), rgba(120, 40, 220, 0.3) 45%, transparent 75%);
+  opacity: 0;
+  animation: eclair 9s linear infinite;
+}
+
+@keyframes eclair {
+  0%, 90%, 92.5%, 94.5%, 100% { opacity: 0; }
+  91%, 94% { opacity: 0.55; }
+}
+
+/* Symboles, crânes et chauves-souris qui dérivent n'importe comment */
+.flottant {
+  position: absolute;
+  z-index: 1;
+  color: #c9a8ff;
+  opacity: 0.55;
+  text-shadow: 0 0 12px rgba(170, 110, 255, 0.95);
+  pointer-events: none;
+  animation: derive-chaos ease-in-out infinite alternate;
+}
+
+@keyframes derive-chaos {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+}
+
+/* Les flammes des chandelles deviennent d'un vert étrange et vacillent plus vite */
+.flamme {
+  background: radial-gradient(circle, #eaffd8 0%, #7dff7a 40%, rgba(40, 200, 80, 0) 70%);
+  box-shadow: 0 0 40px 20px rgba(80, 255, 120, 0.4), 0 0 120px 60px rgba(90, 40, 200, 0.3);
+  animation-duration: 0.9s;
+}
+
+
+/* =========================
+   ARRIÈRE-PLAN PLUS SOMBRE
+========================= */
+
+/* Un voile noir sur toute la salle : seuls le livre, les flammes et la magie éclairent */
+.taverne::after {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.82) 45%, rgba(0, 0, 0, 0.98) 100%);
+}
+.taverne::before { opacity: 0.5; }
+.brume { opacity: 0.6; }
+.lumiere { opacity: 0.6; }
+.flottant { opacity: 0.4; }
+
+
+/* =========================
+   LA PORTE DE LA TAVERNE
+========================= */
+
+.porte { position: relative; width: 150px; height: 210px; margin: 0 auto 18px; perspective: 700px; }
+
+/* La lumière chaude de la fête derrière la porte */
+.porte-lumiere {
+  position: absolute;
+  inset: 0;
+  border-radius: 75px 75px 4px 4px;
+  background: radial-gradient(circle at 50% 70%, #ffc060, #b04a10 60%, #3a1205);
+  box-shadow: 0 0 40px rgba(255, 150, 40, 0.55);
+  animation: lueur 1.2s ease-in-out infinite;
+}
+
+.porte-battant {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #140a05;
+  border-radius: 75px 75px 4px 4px;
+  background:
+    linear-gradient(transparent 28%, #222 28% 32%, transparent 32% 68%, #222 68% 72%, transparent 72%),
+    repeating-linear-gradient(90deg, #4a2c17 0 22px, #35200f 22px 24px);
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.7);
+  transform-origin: left center;
+  transition: transform 1.6s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.porte-battant::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 52%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--or);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+}
+
+.porte.ouverte .porte-battant { transform: rotateY(-78deg); }
+
+/* =========================
+   LE PORTRAIT (ta photo)
+========================= */
+
+.portrait {
+  float: right;
+  position: relative;
+  width: 96px;
+  height: 120px;
+  margin: 0 0 6px 14px;
+  overflow: hidden;
+  border: 3px solid var(--or);
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 35%, #3b2a4f, #140c1c);
+  box-shadow: 0 0 0 2px var(--cuir-sombre), 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 14px rgba(0, 0, 0, 0.6);
+}
+.portrait::before { content: "👤"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 44px; opacity: 0.5; }
+.portrait img { position: absolute; inset: 0; display: none; width: 100%; height: 100%; object-fit: cover; }
+.portrait.avec-photo img { display: block; }
+.portrait.avec-photo::before { display: none; }
+
+/* Cartes de compétences un peu plus compactes (3 cartes tiennent sur une page) */
+.competences article { padding: 10px 14px; margin-bottom: 10px; }
+.competences article p { margin-bottom: 5px; }
+
+/* La quête verrouillée, seule sur sa page */
+.page .verrouillee { margin-top: 70px; padding: 30px 20px; }
+
+/* Le Gardien s'agite et son cadre s'illumine quand il parle */
+.guide-portrait.parle {
+  border-color: #e8d28a;
+  box-shadow: 0 0 16px rgba(170, 110, 255, 0.9);
+  animation: parle 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes parle {
+  from { transform: translateY(0) rotate(-2deg) scale(1); }
+  to { transform: translateY(-4px) rotate(2deg) scale(1.07); }
+}
+
+
+/* =========================
+   LE PARCHEMIN DE CONTACT
+========================= */
+
+/* Le fond : nuit violette, avec deux cercles magiques qui tournent */
+.parchemin-fond {
+  position: fixed;
+  inset: 0 0 126px 0; /* on laisse la place au Gardien, en bas */
+  z-index: 800;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(70, 25, 125, 0.82), rgba(5, 0, 14, 0.97) 72%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.parchemin-fond.ouvert { opacity: 1; visibility: visible; }
+
+.parchemin-fond::before, .parchemin-fond::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.parchemin-fond::before {
+  width: min(720px, 92vmin);
+  height: min(720px, 92vmin);
+  border: 2px dashed rgba(201, 162, 39, 0.55);
+  box-shadow: 0 0 50px rgba(130, 80, 255, 0.5), inset 0 0 50px rgba(130, 80, 255, 0.35);
+  animation: tourne-cercle 45s linear infinite;
+}
+.parchemin-fond::after {
+  width: min(610px, 78vmin);
+  height: min(610px, 78vmin);
+  border: 3px dotted rgba(140, 220, 255, 0.5);
+  animation: tourne-cercle 30s linear infinite reverse;
+}
+
+/* Le parchemin : il se déroule du haut, avec ses deux bâtons de bois */
+.parchemin {
+  position: relative;
+  z-index: 1;
+  width: min(540px, 100%);
+  transform-origin: top center;
+  transform: scaleY(0.15);
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.08);
+  outline: none;
+}
+.ouvert .parchemin { transform: none; }
+
+.parchemin::before, .parchemin::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  height: 20px;
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(#8a5a32, #4a2b16 60%, #2a170a);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 0 0 2px var(--or);
+}
+.parchemin::before { top: -12px; }
+.parchemin::after { bottom: -12px; }
+
+.parchemin-corps {
+  position: relative;
+  max-height: calc(100vh - 126px - 70px);
+  overflow-y: auto;
+  padding: 28px 38px 26px;
+  color: #2a1a40;
+  background: var(--grain), radial-gradient(ellipse at center, #f3e8cb 55%, #dcc896 85%, #a98a52);
+  box-shadow: 0 0 0 2px #6b4a2a, 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(150, 100, 255, 0.45);
+}
+
+.parchemin h2 { margin: 0 0 4px; text-align: center; color: #2b1646; letter-spacing: 3px; font-size: 26px; }
+.parchemin-intro { margin: 0 0 14px; text-align: center; font-style: italic; color: #5a3f80; }
+
+.parchemin label { display: block; margin-bottom: 11px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #4a2a7a; }
+.parchemin input, .parchemin select, .parchemin textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 11px;
+  box-sizing: border-box;
+  font: 16px/1.4 Georgia, serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2a1a40;
+  background: rgba(255, 250, 235, 0.65);
+  border: 2px solid #8b6a3e;
+  border-radius: 6px;
+}
+.parchemin textarea { resize: vertical; min-height: 80px; }
+.parchemin input:focus, .parchemin select:focus, .parchemin textarea:focus {
+  outline: none;
+  border-color: #7c2bd8;
+  box-shadow: 0 0 14px rgba(150, 100, 255, 0.75);
+}
+
+.parchemin-erreur { min-height: 1.3em; margin: 0 0 6px; text-align: center; color: #9c1c2c; font-weight: bold; }
+.parchemin-erreur.succes { color: #1f6b3a; }
+
+.parchemin-actions { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+
+/* Le bouton d'aide du Gardien */
+.bouton-aide { background: none; border: 2px dashed #7c2bd8; border-radius: 999px; padding: 8px 14px; color: #4a2a7a; font-size: 14px; cursor: pointer; }
+.bouton-aide:hover { background: rgba(124, 43, 216, 0.12); }
+
+/* Le sceau de cire rouge */
+.sceau {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  color: #ffe9b0;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #e0505a, #8f1020 60%, #4a0610);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 200, 120, 0.35);
+}
+.sceau:hover { box-shadow: 0 0 22px rgba(255, 80, 90, 0.7), inset 0 0 0 2px rgba(255, 200, 120, 0.6); }
+
+.parchemin-fermer {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #6b3a1a;
+  font-size: 18px;
+  cursor: pointer;
+}
+.parchemin-fermer:hover { background: rgba(124, 43, 216, 0.15); }

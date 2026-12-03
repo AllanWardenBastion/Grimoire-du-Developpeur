@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grimoire du Développeur</title>
+    <link rel="stylesheet" href="style copy.css" />
+  </head>
+
+  <body>
+    <!-- DÉCOR DE LA TAVERNE (derrière le livre) -->
+    <div class="taverne" aria-hidden="true">
+      <div class="brume"></div>
+      <div class="lumiere"></div>
+      <div class="eclair"></div>
+      <div class="chandelle chandelle-gauche"><span class="flamme"></span></div>
+      <div class="chandelle chandelle-droite"><span class="flamme"></span></div>
+      <div class="chope"></div>
+      <div class="pieces"><span></span><span></span><span></span></div>
+      <div class="fiole"></div>
+    </div>
+
+    <!-- ÉCRAN D'ENTRÉE (il lance la musique quand on clique) -->
+    <section class="entree" id="entree">
+      <div class="entree-contenu">
+        <h2>La Taverne du Développeur</h2>
+
+        <div class="porte" id="porte" aria-hidden="true">
+          <span class="porte-lumiere"></span>
+          <span class="porte-battant"></span>
+        </div>
+
+        <p id="entreeTexte">
+          Au bout d'un chemin sombre se dresse une vieille taverne. Des cris et
+          des rires s'échappent de sous la porte...
+        </p>
+
+        <button id="entrer">S'approcher de la porte</button>
+      </div>
+    </section>
+
+    <!-- BOUTON POUR COUPER OU RELANCER LA MUSIQUE -->
+    <button class="bouton-musique" id="boutonMusique" aria-pressed="false">
+      🔇 Musique : OFF
+    </button>
+
+    <main class="grimoire">
+      <!-- COUVERTURE -->
+      <section class="couverture" id="couverture">
+        <div class="couverture-contenu">
+          <h1>Grimoire du Développeur</h1>
+
+          <p class="runes" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ</p>
+
+          <h2>Allan Mulot</h2>
+
+          <p>Développeur Web en formation</p>
+
+          <button id="ouvrir">Ouvrir le grimoire</button>
+        </div>
+      </section>
+
+      <!-- PERSONNAGE -->
+      <section class="page personnage">
+        <h2>Le Personnage</h2>
+
+        <!-- Ta photo : mets-la dans le dossier "images" sous le nom profil.jpg -->
+        <figure class="portrait" id="portrait">
+          <img id="photoProfil" alt="Portrait d'Allan" />
+        </figure>
+
+        <h3>Allan Mulot</h3>
+
+        <p>
+          Développeur Web en formation, je construis progressivement mes
+          compétences en développement et en programmation.
+        </p>
+
+        <h3>Mon parcours</h3>
+
+        <p>
+          Après plusieurs expériences dans le domaine informatique, je me forme
+          aujourd'hui au développement Web et Web Mobile.
+        </p>
+
+        <h3>Ma classe</h3>
+
+        <p><strong>Classe :</strong> Développeur Web</p>
+
+        <p><strong>Spécialité actuelle :</strong> Développement Web</p>
+
+        <p><strong>Formation :</strong> Développeur Web et Web Mobile</p>
+
+        <h3>Ma quête principale</h3>
+
+        <p>
+          Développer mes compétences afin de créer des applications et, à terme,
+          évoluer vers le développement de jeux vidéo.
+        </p>
+      </section>
+
+      <!-- COMPÉTENCES -->
+      <section class="page competences">
+        <h2>Compétences</h2>
+
+        <article>
+          <h3>HTML</h3>
+
+          <p>Structure et organisation d'une page web.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            balises HTML, attributs, liens, images, listes, tableaux,
+            formulaires, entités, chemins relatifs et structure sémantique.
+          </p>
+        </article>
+
+        <article>
+          <h3>CSS</h3>
+
+          <p>Mise en forme et création d'interfaces web.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            sélecteurs, flexbox, grid, positionnement, animations et responsive.
+          </p>
+        </article>
+      </section>
+
+      <!-- COMPÉTENCES (suite) -->
+      <section class="page competences">
+        <h2>Compétences (suite)</h2>
+
+        <article>
+          <h3>JavaScript</h3>
+
+          <p>Création d'interactions et de logique dans les pages web.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            variables, fonctions, conditions, tableaux, objets, événements et
+            manipulation du DOM.
+          </p>
+        </article>
+
+        <article>
+          <h3>Git &amp; GitHub</h3>
+
+          <p>Gestion et sauvegarde de mes projets.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            dépôt Git, commits, branches et publication sur GitHub.
+          </p>
+        </article>
+      </section>
+
+      <!-- COMPÉTENCES (fin) -->
+      <section class="page competences">
+        <h2>Compétences (fin)</h2>
+
+        <article>
+          <h3>Responsive et navigation</h3>
+
+          <p>Adapter un site à différents écrans.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            requêtes média (@media), menu burger, lien de navigation qui
+            s'allume selon la section visible.
+          </p>
+        </article>
+
+        <article>
+          <h3>Node.js et Express (notions)</h3>
+
+          <p>Faire tourner un petit serveur pour mon site.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            servir les fichiers du site et recevoir le formulaire de contact
+            (route POST). L'envoi réel d'un e-mail reste à apprendre.
+          </p>
+        </article>
+
+        <article>
+          <h3>JavaScript appliqué</h3>
+
+          <p>Donner de la vie à un site.</p>
+
+          <p>
+            <strong>Techniques apprises :</strong>
+            stockage du navigateur (localStorage et sessionStorage), boucles et
+            filtres sur des listes, lecture de sons, fil d'Ariane construit par
+            script.
+          </p>
+        </article>
+      </section>
+
+      <!-- QUÊTES / PROJETS -->
+      <section class="page projets">
+        <h2>Quêtes accomplies</h2>
+
+        <article class="projet">
+          <h3>🔮 Grimoire du Développeur</h3>
+
+          <p>
+            <strong>Type de quête :</strong>
+            Projet personnel (ce portfolio)
+          </p>
+
+          <p>
+            <strong>Objectif :</strong>
+            Transformer mon portfolio en petit jeu : un livre magique
+            interactif, caché dans une taverne de créatures. C'est l'évolution
+            de ma première version, « Le Livre magique ».
+          </p>
+
+          <p>
+            <strong>Technologies :</strong>
+            HTML, CSS, JavaScript (sans framework)
+          </p>
+
+          <p>
+            <strong>Ce que j'ai travaillé :</strong>
+            l'univers, tous les textes, la structure des pages, la navigation du
+            livre, le choix des sons et l'ajout de nouvelles pages.
+          </p>
+
+          <p>
+            <strong>Aide de l'IA :</strong>
+            les parties les plus difficiles, comme l'animation 3D des pages qui
+            se tournent, ont été écrites avec Claude. Je les teste et je les
+            étudie pour les comprendre.
+          </p>
+        </article>
+      </section>
+
+      <section class="page projets">
+        <h2>Quêtes accomplies (suite)</h2>
+
+        <article class="projet">
+          <h3>🌌 Ma Base de Connaissances Astral</h3>
+
+          <p>
+            <strong>Type de quête :</strong>
+            Projet personnel (presque terminé)
+          </p>
+
+          <p>
+            <strong>Objectif :</strong>
+            Réunir mes cours et mes notes de développeur web dans un livre
+            astral : chaque étoile est une leçon, allumée quand elle est écrite.
+          </p>
+
+          <p>
+            <strong>Technologies :</strong>
+            HTML, CSS, JavaScript (construit sur la base du livre du Grimoire)
+          </p>
+
+          <p>
+            <strong>Ce que j'ai travaillé :</strong>
+            10 leçons HTML rédigées (balises, attributs, liens, images, listes,
+            tableaux, formulaires, sémantique, entités, chemins), la navigation
+            avec fil d'Ariane et la mémoire du son avec le stockage du
+            navigateur.
+          </p>
+
+          <p>
+            <strong>À venir :</strong>
+            les leçons CSS, JavaScript, JSON, Git et API, déjà prévues dans le
+            menu.
+          </p>
+
+          <p>
+            <strong>Aide de l'IA :</strong>
+            le style astral et certaines corrections ont été faits avec Claude.
+          </p>
+        </article>
+      </section>
+
+      <section class="page projets">
+        <h2>Quêtes à venir</h2>
+
+        <article class="projet verrouillee">
+          <h3>🔒 Nouvelle quête</h3>
+
+          <p>
+            Ce projet sera ajouté au fur et à mesure de ma progression en
+            formation.
+          </p>
+        </article>
+      </section>
+
+      <!-- CHRONIQUES -->
+      <section class="page chroniques">
+        <h2>Chroniques</h2>
+
+        <p>
+          Voici les principales étapes de mon parcours dans le domaine
+          informatique et du développement.
+        </p>
+
+        <article>
+          <h3>🎓 Formation Développeur Web &amp; Web Mobile</h3>
+
+          <p>
+            <strong>Période :</strong>
+            Octobre 2026 → Juillet 2027
+          </p>
+
+          <p>Formation consacrée au développement Web et Web Mobile.</p>
+
+          <p>
+            <strong>Objectif :</strong>
+            développer mes compétences et obtenir une certification
+            professionnelle de niveau 5.
+          </p>
+        </article>
+
+        <article>
+          <h3>💻 Expériences informatiques</h3>
+
+          <p>
+            Plusieurs expériences m'ont permis de découvrir différents aspects
+            de l'informatique : maintenance, dépannage, matériel et
+            développement.
+          </p>
+        </article>
+
+        <article>
+          <h3>⚔️ La quête actuelle</h3>
+
+          <p>
+            Continuer à progresser en développement, construire des projets
+            personnels et mettre mes compétences en pratique.
+          </p>
+        </article>
+      </section>
+
+      <!-- INVENTAIRE -->
+      <section class="page inventaire">
+        <h2>Inventaire</h2>
+
+        <p>
+          Retrouvez ici les ressources permettant de découvrir mon parcours, mes
+          projets et mon évolution dans le développement.
+        </p>
+
+        <ul>
+          <li>
+            <strong>📜 CV</strong>
+            <p>Mon parcours, mes expériences et mes compétences.</p>
+            <button>Consulter le CV</button>
+          </li>
+
+          <li>
+            <strong>⚔️ GitHub</strong>
+            <p>Mes projets et mon évolution dans la programmation.</p>
+            <button>Voir GitHub</button>
+          </li>
+
+          <li>
+            <strong>🧭 LinkedIn</strong>
+            <p>Mon parcours professionnel et ma formation.</p>
+            <button>Voir LinkedIn</button>
+          </li>
+
+          <li>
+            <strong>🎮 Projets</strong>
+            <p>
+              Une sélection de mes projets personnels réalisés pendant mon
+              apprentissage.
+            </p>
+            <button>Voir les projets</button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="page contact">
+        <h2>Contacter le développeur</h2>
+
+        <p>Une quête, un projet ou une opportunité professionnelle ?</p>
+
+        <p>
+          Vous pouvez me contacter pour échanger autour du développement Web, de
+          mes projets ou d'une future collaboration.
+        </p>
+
+        <h3>📜 Coordonnées</h3>
+
+        <p><strong>Nom :</strong> Allan Mulot</p>
+
+        <p><strong>Statut :</strong> Développeur Web en formation</p>
+
+        <p><strong>Localisation :</strong> Le Mans</p>
+
+        <button id="ouvrirContact">✉️ Me contacter</button>
+      </section>
+
+      <!-- VERSO DE LA COUVERTURE (pas de classe "page" : ce n'est pas une page du livre) -->
+      <section class="verso-couverture" id="versoCouverture">
+        <div class="verso-contenu">
+          <h2>Fin du Grimoire</h2>
+
+          <p>Merci d'avoir parcouru mon grimoire.</p>
+
+          <p>
+            Chaque projet représente une nouvelle étape dans mon apprentissage
+            du développement.
+          </p>
+
+          <h3>⚔️ La quête continue...</h3>
+
+          <p>Allan Mulot</p>
+
+          <p>Développeur Web en formation</p>
+
+          <button id="retourGrimoire">Retour au grimoire</button>
+        </div>
+      </section>
+
+      <!-- NAVIGATION-->
+      <nav class="navigation">
+        <button id="precedent">← Page précédente</button>
+
+        <button id="suivant">Page suivante →</button>
+      </nav>
+    </main>
+
+    <!-- LE PARCHEMIN DE CONTACT (s'ouvre avec le bouton « Me contacter ») -->
+    <div class="parchemin-fond" id="parcheminFond">
+      <div
+        class="parchemin"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="parcheminTitre"
+        tabindex="-1"
+      >
+        <form class="parchemin-corps" id="formContact" novalidate>
+          <button
+            type="button"
+            class="parchemin-fermer"
+            id="fermerParchemin"
+            aria-label="Fermer le parchemin"
+          >
+            ✕
+          </button>
+
+          <h2 id="parcheminTitre">🪶 Lettre au Mage</h2>
+          <p class="parchemin-intro">
+            Écris ton message : il sera scellé puis envoyé à Allan.
+          </p>
+
+          <label
+            >Ton nom, voyageur
+            <input
+              type="text"
+              id="champNom"
+              autocomplete="name"
+              placeholder="Ex : Elora"
+            />
+          </label>
+
+          <label
+            >Ton corbeau messager (e-mail)
+            <input
+              type="email"
+              id="champEmail"
+              autocomplete="email"
+              placeholder="Ex : elora@exemple.fr"
+            />
+          </label>
+
+          <label
+            >Nature de ta quête
+            <select id="champSujet">
+              <option>🏰 Proposer une mission ou un projet</option>
+              <option>🎓 Stage ou alternance</option>
+              <option>🤝 Collaboration</option>
+              <option>❓ Une question</option>
+              <option>✨ Autre quête</option>
+            </select>
+          </label>
+
+          <label
+            >Ton message
+            <textarea
+              id="champMessage"
+              rows="4"
+              placeholder="Raconte ta quête avec tes mots..."
+            ></textarea>
+          </label>
+
+          <p class="parchemin-erreur" id="erreurParchemin" role="alert"></p>
+
+          <div class="parchemin-actions">
+            <button type="button" class="bouton-aide" id="aideParchemin">
+              🧙 Besoin d'aide ?
+            </button>
+            <button type="submit" class="sceau">✦ Sceller et envoyer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- LE GUIDE : un personnage de la taverne qui parle -->
+    <aside class="guide" id="guide" aria-live="polite">
+      <div class="guide-portrait">🧙‍♂️</div>
+      <div class="guide-bulle">
+        <strong>Le Gardien du Grimoire</strong>
+        <p id="guideTexte"></p>
+      </div>
+    </aside>
+
+    <script src="app copy.js"></script>
+  </body>
+</html>
